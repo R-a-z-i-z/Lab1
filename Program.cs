@@ -335,7 +335,7 @@ class Lab1
                         Console.WriteLine(word);
 
                     }
-                    Console.WriteLine("the number of words startin with d :" + (words.Count - 1));
+                    Console.WriteLine("the number of words startin with r :" + (words.Count - 1));
                     break;
                 case "9":
                     words = GreaterThenThree();
@@ -343,7 +343,7 @@ class Lab1
                     {
                         Console.WriteLine(word);
                     }
-                    Console.WriteLine("the number of words ending with d :" + (words.Count - 1));
+                    Console.WriteLine("words which are greater thenn three and start with a :" + (words.Count - 1));
                     break;
                 case "x":
                     Console.WriteLine("Succesfully Ended Application: ");
