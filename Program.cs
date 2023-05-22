@@ -84,7 +84,7 @@ class Lab1
         string fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
         int count = 0;
         IList<string> words = new List<string>();
-        string[] secondWord;
+       // string[] secondWord;
 
         try
         {
@@ -92,11 +92,11 @@ class Lab1
             wordReader = File.ReadAllText(fileLocation, Encoding.UTF8);
 
 
-            // split the words in file based on new line
+            // split the words in file on new line
             words = wordReader.Split(new[] { '\n' }).ToList(); 
 
 
-            // Process each word
+            //looping throug all words
             foreach (string word in words)
             {
                 
@@ -123,33 +123,39 @@ class Lab1
     }
      static IList<string> LINQSort(IList<string>words)
     {
+        //the try and catch 
         try { 
+            //reading the file using a basing string variable
         string  fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
         IList  <string> orderWords = words.ToList();
-       
+       //reading all lines in the file then splitting into words and ultimately converts into list.
        words = File.ReadAllLines(fileLocation)
             .SelectMany(line => line.Split(new[] {'\n'}))
             .ToList();
-
+            // a time to check how long it takes to sort
             Stopwatch st = new Stopwatch();
             st.Start();
+            // using  linq orderby to to sort words 
             orderWords = orderWords.OrderBy(word => word).ToList();
-
+        //the time it takes LINQ-sort
         st.Stop();
         TimeSpan tp = st.Elapsed;
 
+            //all sorted words printed in the for loop
             foreach (string word in orderWords)
             {
                 Console.WriteLine(word);
                 
 
             }
+            
             Console.WriteLine("LINQ - sort took " + Convert.ToInt32(tp.TotalMilliseconds) + " Milli-Seconds ");
 
 
             return orderWords;
         }catch (Exception e)
         {
+            // handles all exceptions 
             Console.WriteLine("not working");
             return words;
         }
@@ -160,10 +166,10 @@ class Lab1
 
     public static IList<string> CountDistinctWords()
     {
-        // Read the .txt file
+        // file read from adress location 
         string LocationFile = File.ReadAllText("C:\\Users\\Ramses\\Desktop\\words.txt");
 
-        // Remove punctuation and convert to lowercase
+        // convert all words into ToLower case
        
         string[] words = LocationFile.ToLower()
                                .Split('\n')
@@ -200,14 +206,14 @@ class Lab1
      static IList<string> BackToFrontFunc()
     {
         IList<string> words = new List<string>();
+        //retreaving file from location 
+        string fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
 
-        string filePath = "C:\\Users\\Ramses\\Desktop\\words.txt";
-
-        using (StreamReader streamReader = new StreamReader(filePath))
+        using (StreamReader streamReader = new StreamReader(fileLocation))
         {
             string content = streamReader.ReadToEnd();
 
-         
+         //splitting words by new line 
             string[] wordsArray = content.ToLower()
                                        .Split('\n');
 
@@ -224,25 +230,27 @@ class Lab1
 
     static IList<string> EndWithD()
     {
-        string file = "C:\\Users\\Ramses\\Desktop\\words.txt";
-
-        return File.ReadLines(file)
+        string fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
+        //using lambda expression and then calling the endswith func to get all words 
+        //ending with the letter D
+        return File.ReadLines(fileLocation)
             .SelectMany(line => line.Split(new[] {'\n' }))
-            .Where(word => word.EndsWith("d", StringComparison.OrdinalIgnoreCase))
-            .ToList();
+            .Where(word => word.EndsWith("d", StringComparison.OrdinalIgnoreCase)).ToList();
     }
     static IList<string> StartsWithR()
     {
-        string file = "C:\\Users\\Ramses\\Desktop\\words.txt";
-
-        return File.ReadLines(file)
+        string fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
+        //using the lambda to get all the words which begins with the 
+        //letter R by implememnting startwith func
+        return File.ReadLines(fileLocation)
             .SelectMany(line => line.Split(new[] { '\n' }))
-            .Where(word => word.StartsWith("r", StringComparison.OrdinalIgnoreCase))
-            .ToList();
+            .Where(word => word.StartsWith("r", StringComparison.OrdinalIgnoreCase)).ToList();
     }
     static IList<string> GreaterThenThree()
     {
         string fileLocation = "C:\\Users\\Ramses\\Desktop\\words.txt";
+        //implementing lambda and retrieving all words which are greater then 3 and start with "a" also ignoring 
+        //upper and lower case at where.
         return File.ReadLines(fileLocation)
             .SelectMany(line => line.Split(new[] { '\n' }))
             .Where(word => word.Length > 3 && word.Contains("a", StringComparison.OrdinalIgnoreCase)).ToList();
@@ -265,7 +273,7 @@ class Lab1
         string choice;
         IList<string> words = new List<string>();
         
-        string filePath = "";
+        
        
         while (!menu)
         {
@@ -278,7 +286,7 @@ class Lab1
                 case "1":
 
                     words = wordFunc();
-                    Console.WriteLine("the number of words are " + (words.Count-1));
+                    Console.WriteLine("The number of words are " + (words.Count-1));
                     //CountWords();
 
                     break;
@@ -292,7 +300,7 @@ class Lab1
                     break;
                 case "4":
                    words = CountDistinctWords();
-                    Console.WriteLine("the number of distinct words are: " + (words.Count));
+                    Console.WriteLine("The number of distinct words are: " + (words.Count));
                    
                     break;
                 case "5":
@@ -337,8 +345,12 @@ class Lab1
                     }
                     Console.WriteLine("the number of words ending with d :" + (words.Count - 1));
                     break;
+                case "x":
+                    Console.WriteLine("Succesfully Ended Application: ");
+                    break;
                 default:
                     Console.Write("please make anotehr choice");
+
                     
                     break;
             }
