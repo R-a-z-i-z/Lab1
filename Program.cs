@@ -300,7 +300,7 @@ class Lab1
                     break;
                 case "4":
                    words = CountDistinctWords();
-                    Console.WriteLine("The number of distinct words are: " + (words.Count));
+                    Console.WriteLine("The number of distinct words are: " + (words.Count-1));
                    
                     break;
                 case "5":
@@ -335,7 +335,7 @@ class Lab1
                         Console.WriteLine(word);
 
                     }
-                    Console.WriteLine("the number of words ending with d :" + (words.Count - 1));
+                    Console.WriteLine("the number of words startin with d :" + (words.Count - 1));
                     break;
                 case "9":
                     words = GreaterThenThree();
